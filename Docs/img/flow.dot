@@ -1,0 +1,25 @@
+digraph F {
+  graph [rankdir=TB, fontname="NanumGothic", fontsize=14, nodesep=0.4, ranksep=0.45, pad=0.3, bgcolor="white"];
+  node [shape=box, style="rounded,filled", fillcolor="#f5f7fb", color="#7a9cc6", fontname="NanumGothic", fontsize=13];
+  edge [fontname="NanumGothic", fontsize=11, color="#666666"];
+  a [label="마우스 클릭\nWeaponSystem.Fire"];
+  b [label="RaycastNonAlloc 후 거리순 정렬"];
+  c [label="Combat.Hit\n기본 피해에 콤보, 독, 공격력 강화, 헤드샷 적용"];
+  d [label="치명타 판정\n확률은 강화 단계에 따라"];
+  e [label="방어력 보정\n100 나누기 (100 더하기 방어력)"];
+  f [label="Enemy.TakeDamage"];
+  g [label="DamageNumbers.Show\n일반 회색에서 검정, 치명타 보라"];
+  h [label="PlayerLevel 흡혈\n초당 상한 안에서 회복"];
+  i [label="처치 시 EnemyManager.Killed 이벤트"];
+  j [label="GemManager 보석 드랍"];
+  k [label="ComboSystem 콤보 증가"];
+  l [label="자석 범위 안에서 흡수\nPlayerLevel.AddXp"];
+  m [label="레벨업\nLevelUpUI 게임 정지, 강화 5개 표시"];
+  n [label="관통 강화 단계만큼\n다음 적으로 계속", fillcolor="#fff4e8", color="#d89a55"];
+  a -> b -> c -> d -> e -> f;
+  f -> g; f -> h; f -> i;
+  i -> j -> l -> m;
+  i -> k;
+  f -> n [style=dashed];
+  n -> c [style=dashed, label="다음 히트"];
+}
